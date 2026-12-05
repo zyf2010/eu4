@@ -72,7 +72,7 @@ footer{text-align:center;color:#4f5d73;font-size:11px;padding:20px}
 <body>
 <header>
   <div style="display:flex;align-items:center;gap:8px"><h1 style="flex:1">欧 陆 风 云 · 数 据 台 <span style="font-size:12px;color:#c9a75f;vertical-align:middle">v3.5</span></h1><button id="idbtn" style="background:#141d2c;border:1px solid #2a3a52;color:#9fb0c8;border-radius:9px;padding:6px 10px;font-size:12px">登录</button></div>
-  <div class="sub">第 7 回合 · 更新于 2026-12-05 23:47</div>
+  <div class="sub">第 7 回合 · 更新于 2026-12-05 23:49</div>
   <nav>
     <button class="on" data-t="c">国家</button>
     <button data-t="m">地图</button>
@@ -539,18 +539,20 @@ function calc(){
   const eng=+$('#engsel').value*(+$('#en').value);
   const d=+$('#dn').value, df=+$('#df').value;
   const bl=+$('#lv').value;
-  const wall=$('#w').checked ? ($('#hg').checked?10:20) : 0;
+  const wall=$('#w').checked ? ($('#hg').checked?8:15) : 0;
+  const dfEff=d*df*0.7;
   const total=ai+ar;
   const need=d*2;
   const quad = total>=d*4 ? 10 : 0;
   const rngPart=ar*afr*0.5, infPart=ai*afi*0.5;
   const breach=eng+rngPart+infPart+quad+(as>0?10:0);
-  const def=bl+wall+d*df;
+  const def=bl+wall+dfEff;
   const canSiege=total>=need, canBreak=breach>=def;
   let h='';
   h+=`<div>2 倍门槛：<b>${need}</b> 兵　${canSiege?'<span class="ok">✔ 可发起攻城</span>':'<span class="no">✘ 不足，只能围城</span>'}</div>`;
   h+=`<div>破城力 = 器械 ${eng} ＋ 远程 ${ar}×${afr}×0.5=${rngPart.toFixed(1)} ＋ 步兵 ${ai}×${afi}×0.5=${infPart.toFixed(1)}${quad?' ＋ 4倍 +10':''}${as>0?' ＋ 投石兵 +10':''} ＝ <b>${breach.toFixed(1)}</b></div>`;
-  h+=`<div>城防力 = 基础 ${bl} ＋ 城墙 ${wall} ＋ 守军 ${d}×${df} = ${(d*df).toFixed(1)} ＝ <b>${def.toFixed(1)}</b></div>`;
+  h+=`<div>城防力 = 基础 ${bl} ＋ 城墙 ${wall} ＋ 守军 ${d}×${df}×0.7 = ${dfEff.toFixed(1)} ＝ <b>${def.toFixed(1)}</b></div>`;
+  h+=`<div class="dim" style="font-size:12px">守军削弱：防御×0.7、远程×0.8、士气每回合−1、不可出城反击</div>`;
   h+=canBreak?`<div class="ok">✔ 破墙成功：攻方总兵力死伤 5%（约 ${Math.max(1,Math.ceil(total*0.05))} 兵）</div>`
              :`<div class="no">✘ 破墙失败：攻方死伤 15%（约 ${Math.max(1,Math.ceil(total*0.15))} 兵），本回合不能入城</div>`;
   if(canSiege) h+=`<div class="dim" style="font-size:12px;margin-top:6px">填壕阶段：前军另损 5%（至少 1）</div>`;
