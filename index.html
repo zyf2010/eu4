@@ -72,7 +72,7 @@ footer{text-align:center;color:#4f5d73;font-size:11px;padding:20px}
 <body>
 <header>
   <div style="display:flex;align-items:center;gap:8px"><h1 style="flex:1">欧 陆 风 云 · 数 据 台 <span style="font-size:12px;color:#c9a75f;vertical-align:middle">v3.0</span></h1><button id="idbtn" style="background:#141d2c;border:1px solid #2a3a52;color:#9fb0c8;border-radius:9px;padding:6px 10px;font-size:12px">登录</button></div>
-  <div class="sub">第 5 回合 · 更新于 2026-12-05 15:14</div>
+  <div class="sub">第 5 回合 · 更新于 2026-12-05 15:47</div>
   <nav>
     <button class="on" data-t="c">国家</button>
     <button data-t="m">地图</button>
@@ -85,6 +85,7 @@ footer{text-align:center;color:#4f5d73;font-size:11px;padding:20px}
     <button data-t="u">工具</button>
     <button data-t="o">日志</button>
     <button data-t="v">更新</button>
+    <button data-t="p">个人</button>
     <button data-t="g">驻军</button>
     <button data-t="h">史书</button>
   </nav>
@@ -294,6 +295,45 @@ footer{text-align:center;color:#4f5d73;font-size:11px;padding:20px}
 </section>
 
 
+<section id="p" class="hide">
+  <div class="card">
+    <div class="name">角色卡 · 生成</div>
+    <div class="dim" style="font-size:12px;margin:4px 0 10px">选国家、填姓名，掷八维（1D10），生成可复制的角色卡</div>
+    <div style="display:flex;gap:8px">
+      <select id="pcountry" style="flex:1"></select>
+      <input id="pname" placeholder="角色姓名" style="flex:1;background:#131c2c;border:1px solid #24334a;color:#e9e9e2;border-radius:9px;padding:9px 11px;font-size:14px">
+    </div>
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <select id="porigin" style="flex:1">
+        <option>大贵族</option><option>破落骑士</option><option>行商之家</option><option>修院学者</option><option>平民</option>
+      </select>
+      <select id="poffice" style="flex:1">
+        <option value="">无官职</option><option>首相</option><option>元帅</option><option>财政大臣</option>
+        <option>海军大臣</option><option>大主教</option><option>地方总督</option>
+      </select>
+      <button id="proll" style="background:#c9a75f;color:#1a1408;border:0;border-radius:9px;padding:0 16px;font-weight:600">掷骰</button>
+    </div>
+    <div id="pout" style="margin-top:12px"></div>
+  </div>
+  <div class="card">
+    <div class="name">官职加成</div>
+    <div class="dim" style="font-size:12px;margin:4px 0 8px">同一个位子，数值不同效果差很多</div>
+    <table id="ptb"><thead><tr><th>职位</th><th>国家加成</th><th>个人加成</th></tr></thead><tbody></tbody></table>
+  </div>
+  <div class="card">
+    <div class="name">八维说明</div>
+    <table><thead><tr><th>数值</th><th>管什么</th></tr></thead><tbody>
+      <tr><td>武艺</td><td>单挑、冲锋、战场活命</td></tr>
+      <tr><td>统率</td><td>带兵上限、野战加成</td></tr>
+      <tr><td>谋略</td><td>密谋、攻城指挥、防暗算</td></tr>
+      <tr><td>政务</td><td>收入加成、封地收益、官职效能</td></tr>
+      <tr><td>手腕</td><td>进言、经商、脱罪</td></tr>
+      <tr><td>学识</td><td>科技折扣、延寿、条约</td></tr>
+      <tr><td>声望</td><td>举荐、联姻资格、募兵</td></tr>
+      <tr><td>魅力</td><td>求婚、宴会结交、招揽</td></tr>
+    </tbody></table>
+  </div>
+</section>
 <section id="v" class="hide">
   <div id="vl"></div>
 </section>
@@ -346,7 +386,7 @@ const $=s=>document.querySelector(s);
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));
   b.classList.add('on');
-  ['c','m','t','r','l','d','e','u','o','v','g','h'].forEach(id=>$('#'+id).classList.toggle('hide',id!==b.dataset.t));
+  ['c','m','t','r','l','d','e','u','o','v','p','g','h'].forEach(id=>$('#'+id).classList.toggle('hide',id!==b.dataset.t));
 });
 function card(c){
   const rk=c.risk?`<span class="tag warn">风险城 ${c.risk}</span>`:'';
@@ -1078,6 +1118,49 @@ setTimeout(tryAutoG,60);
       ${e.items.map(x=>`<li>${x}</li>`).join('')}
     </ul>
   </div>`).join('');
+})();
+
+
+(function(){
+  const sel=document.getElementById('pcountry'),nm=document.getElementById('pname'),
+        org=document.getElementById('porigin'),off=document.getElementById('poffice'),
+        btn=document.getElementById('proll'),out=document.getElementById('pout');
+  sel.innerHTML=Object.keys(ENC).sort().map(k=>`<option>${k}</option>`).join('');
+  const OFF={'':['—','—'],'首相':['收入 +政务%（上限10%）','进言权重 +⌊政务÷3⌋'],
+    '元帅':['全军总攻 +⌊统率÷3⌋，带兵 +统率×2','战场存活 +⌊统率÷4⌋'],
+    '财政大臣':['国库效率 +政务%','私产 +政务×2 金/季'],
+    '海军大臣':['舰船造价 −⌊统率÷2⌋%','视野 +⌊统率÷4⌋'],
+    '大主教':['全国民心 +⌊学识÷5⌋','声望 +⌊学识÷4⌋'],
+    '地方总督':['该城收入 +政务%，民心 +⌊政务÷4⌋','该城私产 +50%']};
+  document.querySelector('#ptb tbody').innerHTML=Object.entries(OFF).map(([k,v])=>`<tr><td>${k||'—'}</td><td>${v[0]}</td><td>${v[1]}</td></tr>`).join('');
+  const KEYS=['武艺','统率','谋略','政务','手腕','学识','声望','魅力'];
+  const BONUS={'大贵族':{'政务':1,'魅力':1},'破落骑士':{'武艺':2},'行商之家':{'手腕':2,'政务':1},
+               '修院学者':{'学识':2,'谋略':1},'平民':Object.fromEntries(KEYS.map(k=>[k,1]))};
+  const START={'大贵族':'私产 80、亲兵 6、封地×1、声望 4','破落骑士':'私产 20、亲兵 3、声望 2',
+               '行商之家':'私产 100、声望 1','修院学者':'私产 10、声望 3','平民':'私产 5、声望 0'};
+  btn.onclick=()=>{
+    const o=org.value, b=BONUS[o]||{};
+    const st={}; KEYS.forEach(k=>{ st[k]=Math.min(10, 1+Math.floor(Math.random()*10)+(b[k]||0)); });
+    const office=off.value;
+    const bonus=OFF[office]||OFF[''];
+    const txt=`【角色卡】\n国：${sel.value}\n姓名：${nm.value||'（未命名）'}\n出身：${o}（${START[o]}）\n`+
+      KEYS.map(k=>`${k} ${st[k]}`).join(' · ')+`\n官职：${office||'无'}\n`+
+      (office?`国家加成：${bonus[0]}\n个人加成：${bonus[1]}\n`:'')+`年龄：${20+Math.floor(Math.random()*11)} 岁 · 健康 8`;
+    out.innerHTML=`<div class="card" style="margin:0;padding:10px 12px">
+      <div style="font-size:13px;color:#e4c98a">${sel.value} · ${nm.value||'（未命名）'}</div>
+      <div class="dim" style="font-size:12px;margin-top:2px">${o} · ${office||'无官职'}</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px">
+        ${KEYS.map(k=>`<div style="background:#131c2c;border:1px solid #223046;border-radius:8px;padding:6px;text-align:center">
+          <div style="font-size:11px;color:#8b9bb4">${k}</div><div style="font-size:16px;color:#e4c98a">${st[k]}</div></div>`).join('')}
+      </div>
+      ${office?`<div style="font-size:12px;color:#9fb0c8;margin-top:8px">国家：${bonus[0]}<br>个人：${bonus[1]}</div>`:''}
+      <button id="pcp" style="width:100%;margin-top:8px;background:#141d2c;border:1px solid #2a3a52;color:#e4c98a;border-radius:9px;padding:9px">复制角色卡</button>
+    </div>`;
+    document.getElementById('pcp').onclick=()=>{
+      const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); ta.remove(); document.getElementById('pcp').textContent='已复制';
+    };
+  };
 })();
 
 
