@@ -72,7 +72,7 @@ footer{text-align:center;color:#4f5d73;font-size:11px;padding:20px}
 <body>
 <header>
   <div style="display:flex;align-items:center;gap:8px"><h1 style="flex:1">欧 陆 风 云 · 数 据 台 <span style="font-size:12px;color:#c9a75f;vertical-align:middle">v3.1</span></h1><button id="idbtn" style="background:#141d2c;border:1px solid #2a3a52;color:#9fb0c8;border-radius:9px;padding:6px 10px;font-size:12px">登录</button></div>
-  <div class="sub">第 5 回合 · 更新于 2026-12-05 16:24</div>
+  <div class="sub">第 5 回合 · 更新于 2026-12-05 16:26</div>
   <nav>
     <button class="on" data-t="c">国家</button>
     <button data-t="m">地图</button>
@@ -643,7 +643,7 @@ try{(function(){
     if(c==='__GM__'){
       try{
         const txt=new TextDecoder('utf-8').decode(rc4(new TextEncoder().encode(p),b64(GMENC)));
-        if(txt.startsWith('GM|')){ window.__gmPass=p; window.setID('推演'); return true; }
+        if(txt.startsWith('GM|')){ window.__gmPass=p; try{localStorage.setItem('eu4_gm',p);}catch(e){} window.setID('推演'); return true; }
       }catch(e){}
       return false;
     }
@@ -663,6 +663,7 @@ try{(function(){
     else err.textContent=(c==='__GM__')?'推演密码不对':'「'+c+'」的密码不对，请确认国家是否选对';
   };
   modal.onclick=e=>{ if(e.target===modal) close(); };
+  try{ const gp=localStorage.getItem('eu4_gm'); if(gp) window.__gmPass=gp; }catch(e){}
   paint();
   // 首次访问且未登录：静默提示（3 秒后自动弹一次）
   if(!id && !sessionStorage.getItem('eu4_asked')){
@@ -1374,7 +1375,8 @@ setTimeout(tryAutoG,60);
     }catch(e){return false;}
   }
   function renderAll(){
-    out.innerHTML=EVENTS.filter(ev=>!ev.for||ev.for===who).map((ev,idx)=>{
+    const LIST=EVENTS.filter(ev=>!ev.for||ev.for===who);
+    out.innerHTML=LIST.map((ev,idx)=>{
       if(ev.closed) return `<div class="card" style="border-left:3px solid #4f5d73;opacity:.9;margin-bottom:10px">
         <div class="dim" style="font-size:11px">${ev.time} · ${ev.type}</div>
         <div class="name" style="margin:2px 0 6px">${ev.title}</div>
@@ -1395,7 +1397,7 @@ setTimeout(tryAutoG,60);
         <div id="ret${idx}"></div></div>`;
     }).join('');
     out.querySelectorAll('button[data-e]').forEach(b=>b.onclick=()=>{
-      const ev=EVENTS[+b.dataset.e], o=ev.options.find(x=>x.k===b.dataset.k);
+      const ev=LIST[+b.dataset.e], o=ev.options.find(x=>x.k===b.dataset.k);
       let roll='';
       if(o.roll){ roll=String(1+Math.floor(Math.random()*o.roll)); }
       const extra = o.roll ? (Number(roll)<=5?'（触发负面结果）':'（无事）') : '';
