@@ -72,7 +72,7 @@ footer{text-align:center;color:#4f5d73;font-size:11px;padding:20px}
 <body>
 <header>
   <div style="display:flex;align-items:center;gap:8px"><h1 style="flex:1">欧 陆 风 云 · 数 据 台 <span style="font-size:12px;color:#c9a75f;vertical-align:middle">v3.3</span></h1><button id="idbtn" style="background:#141d2c;border:1px solid #2a3a52;color:#9fb0c8;border-radius:9px;padding:6px 10px;font-size:12px">登录</button></div>
-  <div class="sub">第 6 回合 · 更新于 2026-12-05 19:37</div>
+  <div class="sub">第 6 回合 · 更新于 2026-12-05 19:38</div>
   <nav>
     <button class="on" data-t="c">国家</button>
     <button data-t="m">地图</button>
@@ -423,6 +423,7 @@ footer{text-align:center;color:#4f5d73;font-size:11px;padding:20px}
   <div id="fbody"></div>
 </section>
 <section id="b" class="hide">
+  <div class="chips" id="bchips"></div>
   <div class="card" style="padding:8px"><canvas id="bchart" width="900" height="420" style="width:100%;height:auto"></canvas></div>
   <div id="blist"></div>
 </section>
@@ -1417,40 +1418,53 @@ setTimeout(tryAutoG,60);
 
 
 (function(){
-  const list=document.getElementById('blist');
-  const stat=(ms)=>{
+  const list=document.getElementById('blist'), chips=document.getElementById('bchips');
+  const METRICS=[['GDP（年收入）','gdp'],['每季收入','inc'],['兵力','tr'],['城池','nc'],['国库','g'],['平均科技','tl']];
+  let cur='gdp';
+  const stat=ms=>{
     const cs=C.filter(c=>ms.includes(c.n));
     return {cs, nc:cs.reduce((s,c)=>s+c.nc,0), tr:cs.reduce((s,c)=>s+c.tr,0),
             inc:cs.reduce((s,c)=>s+c.inc,0), g:cs.reduce((s,c)=>s+c.g,0),
-            tl:(cs.reduce((s,c)=>s+c.tl,0)/(cs.length||1))};
+            tl:cs.reduce((s,c)=>s+c.tl,0)/(cs.length||1),
+            gdp:cs.reduce((s,c)=>s+c.inc,0)*4};
   };
+  const val=(S,k)=>k==='gdp'?S.gdp:k==='inc'?S.inc:k==='tr'?S.tr:k==='nc'?S.nc:k==='g'?S.g:S.tl;
   const all=C.reduce((s,c)=>s+c.inc,0)||1;
-  list.innerHTML=BLOCS.map(b=>{
-    const S=stat(b.m);
-    return `<div class="card" style="border-left:3px solid ${b.c}">
-      <div class="row"><div class="name">${b.n}</div><span class="dim" style="font-size:11.5px">${b.t}</span></div>
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px">
-        ${[['城池',S.nc],['兵力',S.tr],['收入',S.inc],['国库',S.g]].map(([k,v])=>
-          `<div style="background:#131c2c;border:1px solid #223046;border-radius:8px;padding:6px;text-align:center">
-            <div class="k">${k}</div><div class="v">${v.toLocaleString()}</div></div>`).join('')}
-      </div>
-      <div class="dim" style="font-size:11.5px;margin-top:6px">成员：${S.cs.map(c=>c.n).join(' · ')}</div>
-      <div class="dim" style="font-size:11.5px;margin-top:2px">占全服收入 ${(S.inc/all*100).toFixed(1)}% · 均科技 ${S.tl.toFixed(1)}</div>
-    </div>`;
-  }).join('');
-  // 柱状图：各集团收入对比
-  const cv=document.getElementById('bchart'), g=cv.getContext('2d');
-  const data=BLOCS.map(b=>({n:b.n,c:b.c,v:stat(b.m).inc}));
-  const max=Math.max(...data.map(d=>d.v))||1, W=cv.width,H=cv.height;
-  g.fillStyle='#0a101c'; g.fillRect(0,0,W,H);
-  const padL=150,padR=90,padT=24,padB=20, rowH=(H-padT-padB)/data.length;
-  data.forEach((d,i)=>{
-    const y=padT+i*rowH+rowH*0.2, h=rowH*0.6, w=(W-padL-padR)*(d.v/max);
-    g.fillStyle=d.c; g.beginPath(); g.roundRect(padL,y,Math.max(4,w),h,6); g.fill();
-    g.fillStyle='#cfd8e3'; g.font='bold 22px sans-serif'; g.textAlign='right'; g.textBaseline='middle';
-    g.fillText(d.n,padL-14,y+h/2);
-    g.fillStyle='#e4c98a'; g.textAlign='left'; g.fillText(d.v.toLocaleString(),padL+w+12,y+h/2);
-  });
+  function draw(){
+    const data=BLOCS.map(b=>({n:b.n,c:b.c,v:val(stat(b.m),cur)}));
+    const max=Math.max(...data.map(d=>d.v))||1, W=900,H=420;
+    const g=document.getElementById('bchart').getContext('2d');
+    g.fillStyle='#0a101c'; g.fillRect(0,0,W,H);
+    const padL=170,padR=110,padT=24,padB=20, rowH=(H-padT-padB)/data.length;
+    data.forEach((d,i)=>{
+      const y=padT+i*rowH+rowH*0.2, h=rowH*0.6, w=(W-padL-padR)*(d.v/max);
+      g.fillStyle=d.c; g.beginPath(); g.roundRect(padL,y,Math.max(4,w),h,6); g.fill();
+      g.fillStyle='#cfd8e3'; g.font='bold 22px sans-serif'; g.textAlign='right'; g.textBaseline='middle';
+      g.fillText(d.n,padL-14,y+h/2);
+      g.fillStyle='#e4c98a'; g.textAlign='left';
+      g.fillText(cur==='tl'?d.v.toFixed(1):Math.round(d.v).toLocaleString(),padL+w+12,y+h/2);
+    });
+  }
+  function render(){
+    chips.innerHTML=METRICS.map(([t,k],i)=>`<button data-k="${k}" class="${k===cur?'on':''}">${t}</button>`).join('');
+    chips.querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=b.dataset.k;render();});
+    list.innerHTML=BLOCS.map(b=>{
+      const S=stat(b.m);
+      const rows=[['GDP（年）',Math.round(S.gdp).toLocaleString()],['每季收入',S.inc.toLocaleString()],
+                  ['兵力',S.tr],['城池',S.nc],['国库',S.g.toLocaleString()],['平均科技',S.tl.toFixed(1)]];
+      return `<div class="card" style="border-left:3px solid ${b.c}">
+        <div class="row"><div class="name">${b.n}</div><span class="dim" style="font-size:11.5px">${b.t}</span></div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px">
+          ${rows.map(([k,v])=>`<div style="background:#131c2c;border:1px solid #223046;border-radius:8px;padding:6px;text-align:center">
+            <div class="k">${k}</div><div class="v">${v}</div></div>`).join('')}
+        </div>
+        <div class="dim" style="font-size:11.5px;margin-top:6px">成员：${S.cs.map(c=>c.n).join(' · ')}</div>
+        <div class="dim" style="font-size:11.5px;margin-top:2px">占全服收入 ${(S.inc/all*100).toFixed(1)}%</div>
+      </div>`;
+    }).join('');
+    draw();
+  }
+  render();
 })();
 
 
