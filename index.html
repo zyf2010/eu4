@@ -326,6 +326,7 @@ footer{text-align:center;color:#4f5d73;font-size:11px;padding:20px}
       <tr><td>节奏</td><td>稳</td><td>慢，但更有戏</td></tr>
     </tbody></table>
     <div class="dim" style="font-size:11.5px;margin-top:8px">可中途切换：开局建国者可随时开启人物层；个人出身者也可把角色交 GM 托管，只留国策。切换一次性。</div>
+    <div class="dim" style="font-size:11.5px;margin-top:6px;color:#e4c98a">自建国的玩家不另设国王——你本人就是君主：人物卡即国家元首，卡面标注「君主」，不再有独立的国王角色。</div>
   </div>
   <div class="card">
     <div class="name">角色卡 · 生成</div>
@@ -1253,7 +1254,7 @@ setTimeout(tryAutoG,60);
     const list=CHARS.filter(c=>(!t||c.name.includes(t)||c.country.includes(t)||c.office.includes(t))&&(!f||c.country===f));
     box.innerHTML=list.length?list.map((c,i)=>`<div class="card" data-ci="${CHARS.indexOf(c)}" style="cursor:pointer;margin-bottom:8px">
       <div class="row"><div class="name">${c.name||'（未命名）'}</div>
-        <span class="tag">${c.office}</span></div>
+        <span class="tag">${c.ruler?'君主':(c.office||'—')}</span></div>
       <div class="dim" style="font-size:11.5px;margin-top:2px">${c.country} · ${c.origin} · ${c.age} 岁 · 健康 ${c.health}</div>
       <div style="display:flex;gap:4px;margin-top:6px;flex-wrap:wrap">
         ${K.map(k=>`<span style="font-size:11px;color:#8b9bb4;background:#131c2c;border:1px solid #223046;border-radius:6px;padding:2px 6px">${k} ${c.stats[k]}</span>`).join('')}
