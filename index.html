@@ -72,7 +72,7 @@ footer{text-align:center;color:#4f5d73;font-size:11px;padding:20px}
 <body>
 <header>
   <div style="display:flex;align-items:center;gap:8px"><h1 style="flex:1">欧 陆 风 云 · 数 据 台 <span style="font-size:12px;color:#c9a75f;vertical-align:middle">v3.3</span></h1><button id="idbtn" style="background:#141d2c;border:1px solid #2a3a52;color:#9fb0c8;border-radius:9px;padding:6px 10px;font-size:12px">登录</button></div>
-  <div class="sub">第 6 回合 · 更新于 2026-12-05 18:42</div>
+  <div class="sub">第 6 回合 · 更新于 2026-12-05 18:46</div>
   <nav>
     <button class="on" data-t="c">国家</button>
     <button data-t="m">地图</button>
@@ -263,16 +263,172 @@ footer{text-align:center;color:#4f5d73;font-size:11px;padding:20px}
     </table>
   </div>
 </section>
-<section id="l" class="hide">
-  <div class="bar"><input type="search" id="rq" placeholder="搜索规则：兵营 / 攻城 / 人力 / 附庸"></div>
-  <div id="rl"></div>
-</section>
-<section id="d" class="hide">
-  <div class="chips" id="tch"></div>
-  <div class="card" style="padding:6px 8px;overflow:auto">
-    <table id="ttb"><thead></thead><tbody></tbody></table>
+<section id="e" class="hide">
+  <div class="card">
+    <div class="name">事件应对</div>
+    <div class="dim" style="font-size:12px;margin:4px 0 10px">选择国家、输入密码，作答后复制回执发群</div>
+    <select id="ec"></select>
+    <input type="password" id="ep" placeholder="访问密码" style="width:100%;margin-top:10px;background:#131c2c;border:1px solid #24334a;color:#e9e9e2;border-radius:9px;padding:10px 12px;font-size:15px">
+    <button id="eb" style="width:100%;margin-top:10px;background:#c9a75f;color:#1a1408;border:0;border-radius:10px;padding:12px;font-size:15px;font-weight:600">验证并查看</button>
+    <div id="eout" style="margin-top:12px"></div>
+  </div>
+  <div class="card">
+    <div class="name">GM 汇总</div>
+    <div class="dim" style="font-size:12px;margin:4px 0 8px">把群里的回执整段粘进来，自动统计</div>
+    <textarea id="gsum" placeholder="【事件回执】" style="width:100%;height:130px;background:#0e1626;color:#cfd8e3;border:1px solid #24334a;border-radius:9px;padding:8px;font-size:12px"></textarea>
+    <button id="gsumB" style="width:100%;margin-top:8px;background:#141d2c;border:1px solid #2a3a52;color:#c9a75f;border-radius:9px;padding:10px;font-size:14px">解析并汇总</button>
+    <div id="gsumOut" style="margin-top:10px"></div>
   </div>
 </section>
+<section id="u" class="hide">
+  <div class="card">
+    <div class="name">编制 · 改编现有</div>
+    <div class="dim" style="font-size:12px;margin:4px 0 10px" id="ustat">需先登录</div>
+    <div id="uarmies"></div>
+  </div>
+  <div class="card">
+    <div class="name">招募 · 新兵</div>
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <select id="uc" style="flex:1"></select>
+      <input type="number" id="un" value="5" min="1" style="width:76px;background:#131c2c;border:1px solid #24334a;color:#e9e9e2;border-radius:9px;padding:9px">
+      <button id="ua" style="background:#c9a75f;color:#1a1408;border:0;border-radius:9px;padding:0 16px;font-weight:600">加</button>
+    </div>
+    <div id="uline" style="display:flex;gap:6px;margin:10px 0"></div>
+    <div id="ulist"></div>
+    <div id="utot" style="margin-top:10px"></div>
+  </div>
+  <div class="card">
+    <div class="name">回合行动</div>
+    <div style="display:flex;gap:8px;margin-bottom:8px">
+      <input id="awho" placeholder="国名 / 人物名" style="flex:2;background:#131c2c;border:1px solid #24334a;color:#e9e9e2;border-radius:9px;padding:9px 11px;font-size:13px">
+      <input id="aturn" type="number" placeholder="回合" value="6" style="flex:1;background:#131c2c;border:1px solid #24334a;color:#e9e9e2;border-radius:9px;padding:9px 11px;font-size:13px">
+    </div>
+    <div id="aacts"></div>
+    <div id="atot" style="margin-top:10px"></div>
+  </div>
+  <div class="card">
+    <div class="name">攻城计算</div>
+    <label>步兵数量</label><input type="number" id="ai" value="20">
+    <label>步兵平均攻击</label><input type="number" id="afi" value="4" step="0.5">
+    <label>远程数量</label><input type="number" id="ar" value="0">
+    <label>远程平均攻击</label><input type="number" id="afr" value="5" step="0.5">
+    <label>投石兵数量（破墙 +10）</label><input type="number" id="as" value="0">
+    <label>器械</label>
+    <select id="engsel"><option value="0">无器械</option><option value="15">攻城器械 15</option><option value="20">热那亚石弩 20</option><option value="25">加农炮 25</option><option value="40">长管射石炮 40</option></select>
+    <label>器械台数</label><input type="number" id="en" value="0">
+    <label>守军数量</label><input type="number" id="dn" value="10">
+    <label>守军平均防御</label><input type="number" id="df" value="4" step="0.5">
+    <label>城市等级</label>
+    <select id="lv"><option value="10">Lv.1 城防 10</option><option value="20">Lv.2 城防 20</option><option value="30">Lv.3 城防 30</option><option value="40">Lv.4 城防 40</option></select>
+    <label style="display:flex;gap:8px;align-items:center;font-size:13px;color:#8b9bb4"><input type="checkbox" id="w" style="width:auto"> 有城墙（+15）</label>
+    <label style="display:flex;gap:8px;align-items:center;font-size:13px;color:#8b9bb4"><input type="checkbox" id="hg" style="width:auto"> 攻方有火枪手（城墙减半）</label>
+    <div class="out" id="out"></div>
+  </div>
+  <div class="card">
+    <div class="name">战斗推演</div>
+    <div style="display:flex;gap:10px;margin-top:6px">
+      <div style="flex:1"><div style="font-size:12px;color:#e4c98a">攻方</div>
+        <input type="number" id="ba" value="20" style="width:100%;margin-top:4px;background:#131c2c;border:1px solid #24334a;color:#e9e9e2;border-radius:8px;padding:7px">
+        <input type="number" id="baf" value="4" step="0.5" style="width:100%;margin-top:4px;background:#131c2c;border:1px solid #24334a;color:#e9e9e2;border-radius:8px;padding:7px">
+        <select id="bcmd" style="width:100%;margin-top:4px;background:#131c2c;border:1px solid #24334a;color:#e9e9e2;border-radius:8px;padding:7px">
+          <option>突击</option><option>固守</option><option>齐射</option><option>冲锋</option><option>炮击</option><option>散兵线</option><option>楔形阵</option><option>佯攻</option><option>迂回</option></select>
+      </div>
+      <div style="flex:1"><div style="font-size:12px;color:#9fb0c8">守方</div>
+        <input type="number" id="bd" value="15" style="width:100%;margin-top:4px;background:#131c2c;border:1px solid #24334a;color:#e9e9e2;border-radius:8px;padding:7px">
+        <input type="number" id="bdf" value="4" step="0.5" style="width:100%;margin-top:4px;background:#131c2c;border:1px solid #24334a;color:#e9e9e2;border-radius:8px;padding:7px">
+        <select id="bcmd2" style="width:100%;margin-top:4px;background:#131c2c;border:1px solid #24334a;color:#e9e9e2;border-radius:8px;padding:7px">
+          <option>固守</option><option>突击</option><option>齐射</option><option>冲锋</option><option>炮击</option><option>散兵线</option><option>楔形阵</option><option>佯攻</option><option>迂回</option></select>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:8px">
+      <div style="flex:1"><div style="font-size:12px;color:#e4c98a">攻方战术卡</div><div id="bcA" style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px"></div></div>
+      <div style="flex:1"><div style="font-size:12px;color:#9fb0c8">守方战术卡</div><div id="bcB" style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px"></div></div>
+    </div>
+    <div id="bout" style="margin-top:10px;font-size:13px;line-height:1.9;color:#cfd6e2"></div>
+  </div>
+</section>
+<section id="o" class="hide">
+  <div class="bar">
+    <input type="search" id="lq" placeholder="搜索国家 / 内容">
+    <select id="lk"><option value="">全部类型</option><option>行动</option><option>国库</option><option>事件</option><option>外交</option><option>科技</option></select>
+  </div>
+  <div id="ll"></div>
+</section>
+<section id="v" class="hide"><div id="vl"></div></section>
+<section id="j" class="hide">
+  <div class="card">
+    <div class="name">个人日记</div>
+    <div class="dim" style="font-size:12px;margin:4px 0 8px">第一人称，只写这个人的视角</div>
+    <div id="dwho" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"></div>
+    <div id="dlog"></div>
+  </div>
+  <div class="card">
+    <div class="name">个人日志</div>
+    <div id="plog"></div>
+  </div>
+</section>
+<section id="p" class="hide">
+  <div class="bar">
+    <input type="search" id="chq" placeholder="搜索人物 / 国家 / 官职">
+    <select id="chs"><option value="">全部国家</option></select>
+  </div>
+  <div id="chlist"></div>
+  <div class="card">
+    <div class="name">角色卡 · 生成</div>
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <select id="pcountry" style="flex:1"></select>
+      <input id="pname" placeholder="角色姓名" style="flex:1;background:#131c2c;border:1px solid #24334a;color:#e9e9e2;border-radius:9px;padding:9px 11px">
+    </div>
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <select id="porigin" style="flex:1"><option>大贵族</option><option>破落骑士</option><option>行商之家</option><option>修院学者</option><option>平民</option></select>
+      <select id="poffice" style="flex:1"><option value="">无官职</option><option>首相</option><option>元帅</option><option>财政大臣</option><option>海军大臣</option><option>大主教</option><option>地方总督</option></select>
+      <button id="proll" style="background:#c9a75f;color:#1a1408;border:0;border-radius:9px;padding:0 16px;font-weight:600">掷骰</button>
+    </div>
+    <div id="pout" style="margin-top:12px"></div>
+  </div>
+  <div class="card">
+    <div class="name">自制行动</div>
+    <input id="cadesc" placeholder="要做什么？例如：假扮商队混进敌城放火" style="width:100%;margin-top:6px;background:#131c2c;border:1px solid #24334a;color:#e9e9e2;border-radius:9px;padding:9px 11px">
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <select id="castat" style="flex:1"><option>武艺</option><option>统率</option><option>谋略</option><option>政务</option><option>手腕</option><option>学识</option><option>声望</option><option>魅力</option></select>
+      <select id="cadiff" style="flex:1"><option value="10">容易 DC10</option><option value="13" selected>普通 DC13</option><option value="16">困难 DC16</option><option value="19">极难 DC19</option></select>
+      <input id="cacost" type="number" value="15" style="width:76px;background:#131c2c;border:1px solid #24334a;color:#e9e9e2;border-radius:9px;padding:9px">
+    </div>
+    <button id="cabtn" style="width:100%;margin-top:8px;background:#c9a75f;color:#1a1408;border:0;border-radius:9px;padding:10px;font-weight:600">生成行动回执</button>
+    <div id="caout" style="margin-top:10px"></div>
+  </div>
+  <div class="card">
+    <div class="name">官职加成</div>
+    <table id="ptb"><thead><tr><th>职位</th><th>国家加成</th><th>个人加成</th></tr></thead><tbody></tbody></table>
+  </div>
+</section>
+<section id="k" class="hide">
+  <div class="chips" id="rchips"></div>
+  <div class="card" style="padding:8px"><canvas id="rchart" width="900" height="560" style="width:100%;height:auto"></canvas></div>
+  <div class="card" style="padding:6px 8px"><table id="rtb"><thead><tr><th>#</th><th>国家</th><th class="num">数值</th><th class="num">占比</th></tr></thead><tbody></tbody></table></div>
+</section>
+<section id="f" class="hide">
+  <div class="bar"><select id="fsel" style="flex:1"></select></div>
+  <div id="fbody"></div>
+</section>
+<section id="g" class="hide">
+  <div class="card">
+    <div class="name">本国驻军</div>
+    <div class="dim" style="font-size:12px;margin:4px 0 10px">选择国家，输入密码</div>
+    <select id="gc"></select>
+    <input type="password" id="gp" placeholder="访问密码" style="width:100%;margin-top:10px;background:#131c2c;border:1px solid #24334a;color:#e9e9e2;border-radius:9px;padding:10px 12px">
+    <button id="gb" style="width:100%;margin-top:10px;background:#c9a75f;color:#1a1408;border:0;border-radius:10px;padding:12px;font-weight:600">查看驻军</button>
+    <div id="gout" style="margin-top:12px"></div>
+  </div>
+  <div class="card">
+    <div class="name">GM 推演</div>
+    <div class="dim" style="font-size:12px;margin:4px 0 10px">输入推演密码，查看全部国家驻军</div>
+    <input type="password" id="gmp" placeholder="推演密码" style="width:100%;background:#131c2c;border:1px solid #24334a;color:#e9e9e2;border-radius:9px;padding:10px 12px">
+    <button id="gmb" style="width:100%;margin-top:10px;background:#141d2c;border:1px solid #2a3a52;color:#e4c98a;border-radius:10px;padding:11px">解锁全部</button>
+    <div id="gmout" style="margin-top:12px"></div>
+  </div>
+</section>
+<section id="h" class="hide"><div id="hl"></div></section>
 
 </main>
 <footer>数据由推演系统自动生成 · v3.3 · 每回合更新</footer>
