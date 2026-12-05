@@ -72,7 +72,7 @@ footer{text-align:center;color:#4f5d73;font-size:11px;padding:20px}
 <body>
 <header>
   <div style="display:flex;align-items:center;gap:8px"><h1 style="flex:1">欧 陆 风 云 · 数 据 台 <span style="font-size:12px;color:#c9a75f;vertical-align:middle">v3.1</span></h1><button id="idbtn" style="background:#141d2c;border:1px solid #2a3a52;color:#9fb0c8;border-radius:9px;padding:6px 10px;font-size:12px">登录</button></div>
-  <div class="sub">第 5 回合 · 更新于 2026-12-05 16:08</div>
+  <div class="sub">第 5 回合 · 更新于 2026-12-05 16:11</div>
   <nav>
     <button class="on" data-t="c">国家</button>
     <button data-t="m">地图</button>
@@ -86,6 +86,7 @@ footer{text-align:center;color:#4f5d73;font-size:11px;padding:20px}
     <button data-t="o">日志</button>
     <button data-t="v">更新</button>
     <button data-t="p">个人</button>
+    <button data-t="k">排行</button>
     <button data-t="g">驻军</button>
     <button data-t="h">史书</button>
   </nav>
@@ -295,6 +296,15 @@ footer{text-align:center;color:#4f5d73;font-size:11px;padding:20px}
 </section>
 
 
+<section id="k" class="hide">
+  <div class="chips" id="rchips"></div>
+  <div class="card" style="padding:8px">
+    <canvas id="rchart" width="900" height="560" style="width:100%;height:auto"></canvas>
+  </div>
+  <div class="card" style="padding:6px 8px">
+    <table id="rtb"><thead><tr><th>#</th><th>国家</th><th class="num">数值</th><th class="num">占比</th></tr></thead><tbody></tbody></table>
+  </div>
+</section>
 <section id="p" class="hide">
   <div class="bar">
     <input type="search" id="chq" placeholder="搜索人物 / 国家 / 官职">
@@ -408,7 +418,7 @@ const $=s=>document.querySelector(s);
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));
   b.classList.add('on');
-  ['c','m','t','r','l','d','e','u','o','v','p','g','h'].forEach(id=>$('#'+id).classList.toggle('hide',id!==b.dataset.t));
+  ['c','m','t','r','l','d','e','u','o','v','p','k','g','h'].forEach(id=>$('#'+id).classList.toggle('hide',id!==b.dataset.t));
 });
 function card(c){
   const rk=c.risk?`<span class="tag warn">风险城 ${c.risk}</span>`:'';
@@ -1236,6 +1246,50 @@ setTimeout(tryAutoG,60);
     document.getElementById('cclose').onclick=()=>{modal.classList.add('hide');modal.style.display='none';};
   }
   q.oninput=render; sel.onchange=render; render();
+})();
+
+
+(function(){
+  const cv=document.getElementById('rchart'), tb=document.querySelector('#rtb tbody'), chips=document.getElementById('rchips');
+  const METRICS=[['GDP（年收入）','gdp'],['每季收入','inc'],['国库','g'],['兵力','tr'],['城池','nc'],['民心','mo']];
+  const COLORS=['#4f7fbf','#3f9a6a','#b5703a','#8a6d2f','#6b6bb0','#a04444','#3f8080','#2f5f8f',
+                '#7f9f3f','#9f5fa0','#c08a3a','#4f9f9f','#8a4f4f','#3f7f4f','#5f5f8f'];
+  let cur='gdp';
+  const val=c=>{
+    if(cur==='gdp') return (c.inc||0)*4;
+    if(cur==='inc') return c.inc||0;
+    if(cur==='g') return c.g||0;
+    if(cur==='tr') return c.tr||0;
+    if(cur==='nc') return c.nc||0;
+    return c.mo||0;
+  };
+  function draw(){
+    const arr=[...C].map(c=>({n:c.n,v:val(c)})).sort((a,b)=>b.v-a.v);
+    const max=arr[0].v||1, total=arr.reduce((s,x)=>s+x.v,0)||1;
+    const W=cv.width, H=cv.height, padL=150, padR=90, padT=30, padB=20;
+    const g=cv.getContext('2d');
+    g.clearRect(0,0,W,H);
+    g.fillStyle='#0a101c'; g.fillRect(0,0,W,H);
+    const rowH=(H-padT-padB)/arr.length;
+    arr.forEach((x,i)=>{
+      const y=padT+i*rowH+rowH*0.18, h=rowH*0.64;
+      const w=(W-padL-padR)*(x.v/max);
+      g.fillStyle=COLORS[i%COLORS.length];
+      g.beginPath(); g.roundRect(padL,y,Math.max(3,w),h,6); g.fill();
+      g.fillStyle='#cfd8e3'; g.font='bold 22px sans-serif'; g.textAlign='right'; g.textBaseline='middle';
+      g.fillText(x.n,padL-14,y+h/2);
+      g.fillStyle='#e4c98a'; g.textAlign='left'; g.font='bold 22px sans-serif';
+      g.fillText(x.v.toLocaleString(),padL+w+12,y+h/2);
+    });
+    tb.innerHTML=arr.map((x,i)=>`<tr><td>${i+1}</td><td>${x.n}</td><td class="num">${x.v.toLocaleString()}</td>
+      <td class="num">${(x.v/total*100).toFixed(1)}%</td></tr>`).join('');
+  }
+  chips.innerHTML=METRICS.map(([t,k],i)=>`<button data-k="${k}" class="${i===0?'on':''}">${t}</button>`).join('');
+  chips.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    chips.querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on'); cur=b.dataset.k; draw();
+  });
+  draw();
 })();
 
 
