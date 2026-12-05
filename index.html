@@ -1007,7 +1007,8 @@ setTimeout(tryAutoG,60);
     head.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center">
       <div style="font-size:19px;color:#f0e6cf">${c.n}</div>
       <button id="mclose" style="background:none;border:0;color:#7d8ba1;font-size:26px;line-height:1">×</button></div>
-      <div class="dim" style="font-size:12px;margin:2px 0 6px">${c.rel} · ${c.tech}${c.pick!=='无'?'（'+c.pick+'）':''} · ${c.cul}文化 · ${c.trait}特质</div>`;
+      <div class="dim" style="font-size:12px;margin:2px 0 6px">${c.rel} · ${c.tech}${c.pick!=='无'?'（'+c.pick+'）':''} · ${c.cul}文化 · ${c.trait}特质</div>
+      <div class="dim" style="font-size:10.5px;margin-bottom:4px">数据更新 ${UPD}</div>`;
     sheet.appendChild(head); sheet.appendChild(radar(c));
     const rows=[['金',c.g,'g'],['收入',c.inc,'inc'],['城池',c.nc,'nc'],['兵力',c.tr,'tr'],
                 ['民心',c.mo,'mo'],['人力',c.mpv+'/'+c.mpmax,'mpv'],
