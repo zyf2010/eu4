@@ -72,7 +72,7 @@ footer{text-align:center;color:#4f5d73;font-size:11px;padding:20px}
 <body>
 <header>
   <div style="display:flex;align-items:center;gap:8px"><h1 style="flex:1">欧 陆 风 云 · 数 据 台 <span style="font-size:12px;color:#c9a75f;vertical-align:middle">v3.1</span></h1><button id="idbtn" style="background:#141d2c;border:1px solid #2a3a52;color:#9fb0c8;border-radius:9px;padding:6px 10px;font-size:12px">登录</button></div>
-  <div class="sub">第 6 回合 · 更新于 2026-12-05 17:31</div>
+  <div class="sub">第 6 回合 · 更新于 2026-12-05 17:32</div>
   <nav>
     <button class="on" data-t="c">国家</button>
     <button data-t="m">地图</button>
@@ -237,6 +237,10 @@ footer{text-align:center;color:#4f5d73;font-size:11px;padding:20px}
   <div class="card">
     <div class="name">回合行动</div>
     <div class="dim" style="font-size:12px;margin:4px 0 10px">3 个行动点，写清内容与花费</div>
+    <div style="display:flex;gap:8px;margin-bottom:8px">
+      <input id="awho" placeholder="国名 / 人物名" style="flex:2;background:#131c2c;border:1px solid #24334a;color:#e9e9e2;border-radius:9px;padding:9px 11px;font-size:13px">
+      <input id="aturn" type="number" placeholder="回合" value="6" style="flex:1;background:#131c2c;border:1px solid #24334a;color:#e9e9e2;border-radius:9px;padding:9px 11px;font-size:13px">
+    </div>
     <div id="aacts"></div>
     <div id="atot" style="margin-top:10px"></div>
   </div>
@@ -1179,7 +1183,9 @@ setTimeout(tryAutoG,60);
       · 免 AP 动作 <b>${zero}</b> 个 · 合计花费 <b style="color:#e4c98a">${sum}</b> 金</div>
       <button id="acp" style="width:100%;margin-top:8px;background:#141d2c;border:1px solid #2a3a52;color:#e4c98a;border-radius:9px;padding:9px">复制行动回执</button>`;
     document.getElementById('acp').onclick=()=>{
-      const txt=`【回合行动】\n国：${(window.getID&&window.getID())||''}\n`+filled.map((a,i)=>`行动${i+1}：${a.t} · ${a.d}（${a.c} 金${apOf(a.t)?'':'，0AP'}）`).join('\n')+
+      const who=document.getElementById('awho').value.trim()||((window.getID&&window.getID())||'');
+      const tn=document.getElementById('aturn').value||'';
+      const txt=`【回合行动】\n国/人：${who}\n回合：第 ${tn} 回合\n`+filled.map((a,i)=>`行动${i+1}：${a.t} · ${a.d}（${a.c} 金${apOf(a.t)?'':'，0AP'}）`).join('\n')+
         `\n合计：${sum} 金 · ${ap} AP · ${zero} 个免 AP`;
       copy(txt,document.getElementById('acp'));
     };
