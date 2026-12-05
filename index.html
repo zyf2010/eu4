@@ -72,7 +72,7 @@ footer{text-align:center;color:#4f5d73;font-size:11px;padding:20px}
 <body>
 <header>
   <div style="display:flex;align-items:center;gap:8px"><h1 style="flex:1">欧 陆 风 云 · 数 据 台 <span style="font-size:12px;color:#c9a75f;vertical-align:middle">v3.1</span></h1><button id="idbtn" style="background:#141d2c;border:1px solid #2a3a52;color:#9fb0c8;border-radius:9px;padding:6px 10px;font-size:12px">登录</button></div>
-  <div class="sub">第 5 回合 · 更新于 2026-12-05 16:43</div>
+  <div class="sub">第 5 回合 · 更新于 2026-12-05 16:45</div>
   <nav>
     <button class="on" data-t="c">国家</button>
     <button data-t="m">地图</button>
@@ -85,6 +85,7 @@ footer{text-align:center;color:#4f5d73;font-size:11px;padding:20px}
     <button data-t="u">工具</button>
     <button data-t="o">日志</button>
     <button data-t="v">更新</button>
+    <button data-t="j">日记</button>
     <button data-t="p">个人</button>
     <button data-t="k">排行</button>
     <button data-t="g">驻军</button>
@@ -305,6 +306,19 @@ footer{text-align:center;color:#4f5d73;font-size:11px;padding:20px}
     <table id="rtb"><thead><tr><th>#</th><th>国家</th><th class="num">数值</th><th class="num">占比</th></tr></thead><tbody></tbody></table>
   </div>
 </section>
+<section id="j" class="hide">
+  <div class="card">
+    <div class="name">个人日记</div>
+    <div class="dim" style="font-size:12px;margin:4px 0 8px">第一人称，只写这个人的视角；与国家编年史分开</div>
+    <div id="dwho" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"></div>
+    <div id="dlog"></div>
+  </div>
+  <div class="card">
+    <div class="name">个人日志</div>
+    <div class="dim" style="font-size:12px;margin:4px 0 8px">只记人物自己的行动、事件与家族变动</div>
+    <div id="plog"></div>
+  </div>
+</section>
 <section id="p" class="hide">
   <div class="bar">
     <input type="search" id="chq" placeholder="搜索人物 / 国家 / 官职">
@@ -346,17 +360,6 @@ footer{text-align:center;color:#4f5d73;font-size:11px;padding:20px}
       <button id="proll" style="background:#c9a75f;color:#1a1408;border:0;border-radius:9px;padding:0 16px;font-weight:600">掷骰</button>
     </div>
     <div id="pout" style="margin-top:12px"></div>
-  </div>
-  <div class="card">
-    <div class="name">个人日记</div>
-    <div class="dim" style="font-size:12px;margin:4px 0 8px">第一人称，只写这个人的视角；与国家编年史分开</div>
-    <div id="dwho" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"></div>
-    <div id="dlog"></div>
-  </div>
-  <div class="card">
-    <div class="name">个人日志</div>
-    <div class="dim" style="font-size:12px;margin:4px 0 8px">只记人物自己的行动、事件与家族变动</div>
-    <div id="plog"></div>
   </div>
   <div class="card">
     <div class="name">个人行动</div>
@@ -478,7 +481,7 @@ const $=s=>document.querySelector(s);
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));
   b.classList.add('on');
-  ['c','m','t','r','l','d','e','u','o','v','p','k','g','h'].forEach(id=>$('#'+id).classList.toggle('hide',id!==b.dataset.t));
+  ['c','m','t','r','l','d','e','u','o','v','j','p','k','g','h'].forEach(id=>$('#'+id).classList.toggle('hide',id!==b.dataset.t));
 });
 function card(c){
   const rk=c.risk?`<span class="tag warn">风险城 ${c.risk}</span>`:'';
