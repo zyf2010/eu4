@@ -72,7 +72,7 @@ footer{text-align:center;color:#4f5d73;font-size:11px;padding:20px}
 <body>
 <header>
   <div style="display:flex;align-items:center;gap:8px"><h1 style="flex:1">欧 陆 风 云 · 数 据 台 <span style="font-size:12px;color:#c9a75f;vertical-align:middle">v3.2</span></h1><button id="idbtn" style="background:#141d2c;border:1px solid #2a3a52;color:#9fb0c8;border-radius:9px;padding:6px 10px;font-size:12px">登录</button></div>
-  <div class="sub">第 6 回合 · 更新于 2026-12-05 18:32</div>
+  <div class="sub">第 6 回合 · 更新于 2026-12-05 18:40</div>
   <nav>
     <button class="on" data-t="c">国家</button>
     <button data-t="m">地图</button>
@@ -147,315 +147,121 @@ footer{text-align:center;color:#4f5d73;font-size:11px;padding:20px}
 <section id="r" class="hide">
   <div class="card">
     <div class="name">一回合怎么走</div>
-    <div class="dim" style="font-size:13px;margin-top:6px">3 行动点，不累积。外交 → 内政 → 行军 → 野战 → 攻城 → 占领/叛乱 → 结算。</div>
+    <div style="font-size:13px;margin-top:6px;line-height:1.9;color:#cfd6e2">
+      外交 → 内政（建/升）→ 行军 → 野战 → 攻城 → 占领或叛乱 → 结算<br>
+      <span class="dim" style="font-size:12px">基础 3 AP，不累积；总督府 / 都城 / 中央官僚制可提到 5 AP</span>
+    </div>
   </div>
+
+  <div class="card">
+    <div class="name">收入公式</div>
+    <div style="font-size:12.5px;line-height:2;color:#cfd6e2;margin-top:6px">
+      收入 = 城基 + 建筑 + 贸易 + 特质 + 文化 + 科技 + 宗教 − 行政超载 − 上贡 + 宗主收益<br>
+      <span class="dim">城基 20/30/45/65（Lv.1–4）· 市场 +10 · 庄园 +8 · 贸易 4×城 · 超载 (城−5)×6</span>
+    </div>
+  </div>
+
   <div class="card">
     <div class="name">行动与花费</div>
     <table style="margin-top:6px">
-      <tr><th>行动</th><th>AP</th><th>金</th></tr>
-      <tr><td>建造建筑</td><td>1</td><td>按表</td></tr>
-      <tr><td>招募兵员</td><td>0</td><td>按兵种</td></tr>
-      <tr><td>升级城市</td><td>1</td><td>20/50/90</td></tr>
-      <tr><td>研发科技</td><td>1/回合</td><td>30/60/100/150</td></tr>
-      <tr><td>开垦新城</td><td>1</td><td>20+</td></tr>
-      <tr><td>平叛 / 同化</td><td>1</td><td>15 / 20</td></tr>
-      <tr><td>行军 / 驻扎 / 劫掠</td><td>0</td><td>—</td></tr>
-      <tr><td>设立行省 / 吏治</td><td>1</td><td>50 / 30</td></tr>
+      <tr><th>行动</th><th>AP</th><th>金</th><th>备注</th></tr>
+      <tr><td>建造建筑</td><td>1</td><td>20–60</td><td>同类同城可叠加</td></tr>
+      <tr><td>招募兵员</td><td>0</td><td>按兵种</td><td>需兵营，耗人力</td></tr>
+      <tr><td>升级城市</td><td>1</td><td>20 / 50 / 90</td><td>Lv.2 / 3 / 4</td></tr>
+      <tr><td>研发科技</td><td>1/回合</td><td>30 / 60 / 100 / 150</td><td>需图书馆 + 首都等级</td></tr>
+      <tr><td>开垦新城</td><td>1</td><td>20 + (城−8)×6</td><td>须在利益区内</td></tr>
+      <tr><td>硬殖民（据点）</td><td>1</td><td>60</td><td>非利益区，最多 2 个</td></tr>
+      <tr><td>宣示利益区</td><td>1</td><td>20</td><td>需舰船/科技/名额/勘察期</td></tr>
+      <tr><td>平叛 / 同化</td><td>1</td><td>15 / 20</td><td>—</td></tr>
+      <tr><td>设立行省 / 整顿吏治</td><td>1</td><td>50 / 30</td><td>减负</td></tr>
+      <tr><td>贸易路线</td><td>1</td><td>—</td><td>双方各 +5/回合</td></tr>
+      <tr><td>行军 / 驻扎</td><td>0</td><td>—</td><td>每回合 2 格</td></tr>
     </table>
   </div>
+
+  <div class="card">
+    <div class="name">野战速查</div>
+    <table style="margin-top:6px">
+      <tr><th>项目</th><th>规则</th></tr>
+      <tr><td>回合</td><td>双方交替，一场最多 6 小回合</td></tr>
+      <tr><td>伤害</td><td>max(2, 总攻 − 总防×0.4)，伤亡 = 伤害÷7</td></tr>
+      <tr><td>克制</td><td>克制 ×1.25，被克 ×0.8</td></tr>
+      <tr><td>士气</td><td>5 + 民心÷2；单回合伤亡 ≥15% 掉 1</td></tr>
+      <tr><td>溃散</td><td>士气 0 → 撤出并再损 20%</td></tr>
+      <tr><td>撤退</td><td>败方撤 1 格损 10%；胜方可追击 +50%</td></tr>
+      <tr><td>视野</td><td>基础 1 / 斥候 2 / 骑兵≥10 3</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="name">攻城速查</div>
+    <table style="margin-top:6px">
+      <tr><th>阶段</th><th>规则</th></tr>
+      <tr><td>门槛</td><td>攻方 ≥ 守军 2 倍</td></tr>
+      <tr><td>填壕</td><td>攻方前军损 5%</td></tr>
+      <tr><td>破墙</td><td>器械 + (步/远×攻×0.5) + 4倍+10 + 投石兵+10</td></tr>
+      <tr><td>城防</td><td>10 + 城墙15 + 守军总防</td></tr>
+      <tr><td>结果</td><td>破：死 5%；不破：死 15%，本回合不入城</td></tr>
+      <tr><td>招降</td><td>20 金 + 民心−1，守军≤1/4 或民心≤3</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="name">兵种速查</div>
+    <table style="margin-top:6px">
+      <tr><th>类</th><th>代表</th><th>攻/防</th></tr>
+      <tr><td>步兵</td><td>征召民兵 Lv.1</td><td>4/6</td></tr>
+      <tr><td>长枪</td><td>长枪民兵 Lv.1</td><td>3/8（拒马）</td></tr>
+      <tr><td>远程</td><td>轻装散兵 Lv.1</td><td>7/3</td></tr>
+      <tr><td>骑兵</td><td>轻骑兵 Lv.2</td><td>8/4</td></tr>
+      <tr><td>器械</td><td>攻城器械 Lv.2</td><td>破城 15</td></tr>
+      <tr><td>舰船</td><td>运输船 / 柯克帆船</td><td>0/1 · 4/4</td></tr>
+    </table>
+  </div>
+
   <div class="card">
     <div class="name">建筑速查</div>
     <table style="margin-top:6px">
       <tr><th>建筑</th><th>科技</th><th class="num">造价</th><th>效果</th></tr>
-      <tr><td>市场</td><td>1</td><td class="num">20</td><td>收入 +10</td></tr>
-      <tr><td>庄园</td><td>1</td><td class="num">20</td><td>收入 +8（与市场同槽）</td></tr>
-      <tr><td>兵营</td><td>1</td><td class="num">20</td><td>招兵 · 叛乱 −1</td></tr>
-      <tr><td>城墙</td><td>1</td><td class="num">30</td><td>城防 +20</td></tr>
-      <tr><td>图书馆</td><td>1</td><td class="num">20</td><td>解锁科技 Lv.2</td></tr>
-      <tr><td>教堂</td><td>1</td><td class="num">20</td><td>民心 +1/回合</td></tr>
-      <tr><td>港口</td><td>1</td><td class="num">20</td><td>海军 / 海上出征</td></tr>
+      <tr><td>市场</td><td>Lv.1</td><td class="num">20</td><td>收入 +10</td></tr>
+      <tr><td>庄园</td><td>Lv.1</td><td class="num">20</td><td>收入 +8（与市场同槽）</td></tr>
+      <tr><td>兵营</td><td>Lv.1</td><td class="num">20</td><td>解锁招兵</td></tr>
+      <tr><td>港口</td><td>Lv.1</td><td class="num">20</td><td>造舰、海运</td></tr>
+      <tr><td>图书馆</td><td>Lv.1</td><td class="num">20</td><td>解锁科技 Lv.2</td></tr>
+      <tr><td>教堂</td><td>Lv.1</td><td class="num">20</td><td>民心 +1</td></tr>
+      <tr><td>城墙</td><td>Lv.1</td><td class="num">30</td><td>城防 +15</td></tr>
+      <tr><td>大学</td><td>Lv.2</td><td class="num">40</td><td>科技费 −10%</td></tr>
+      <tr><td>行政厅</td><td>Lv.2</td><td class="num">40</td><td>超载 −2/座</td></tr>
+      <tr><td>总督府</td><td>Lv.3</td><td class="num">50</td><td>超载 −4、民心 +1、AP +1</td></tr>
+      <tr><td>天文台</td><td>Lv.3</td><td class="num">50</td><td>科技 −15%、视野 +1</td></tr>
+      <tr><td>皇家学院</td><td>Lv.4</td><td class="num">60</td><td>科技费 −25%</td></tr>
     </table>
   </div>
-  <div class="card">
-    <div class="name">人力（第 3 回合新增）</div>
-    <div class="dim" style="font-size:13px;margin-top:6px">上限＝城数×4；每回合恢复城数×2；每招 1 兵耗 1 点。透支则下回合每兵招募费 +透支数（封顶 +10）。</div>
-  </div>
-  <div class="card">
-    <div class="name">补给（军费制）</div>
-    <div class="dim" style="font-size:13px;margin-top:6px">己方 0 ／ 盟友 0.25 ／ 敌境 0.5 ／ 围城 1.0 金每兵每回合。连续境外每满 3 回合系数 +0.5。欠账超 50 金才断粮。</div>
-  </div>
-</section>
-<section id="h" class="hide">
-  <div class="card" style="background:linear-gradient(180deg,#1a1408,#120e06);border-color:#3a2f16">
-    <div class="name" style="color:#e8d7a8">《欧陆风云》纪事</div>
-    <div class="dim" style="font-size:12px;margin-top:4px">始于 1600 年春，一季一回合　·　1 兵 ≈ 100 人</div>
-  </div>
-  <div id="toc"></div>
-  <div id="hl"></div>
-</section>
-<section id="e" class="hide">
-  <div class="card">
-    <div class="name">事件应对</div>
-    <div class="dim" style="font-size:12px;margin:4px 0 10px">选择国家、输入密码，作答后复制回执发群；人物用人物密码（1 金 = 1000 金币）</div>
-    <select id="ec"></select>
-    <input type="password" id="ep" placeholder="访问密码" style="width:100%;margin-top:10px;background:#131c2c;border:1px solid #24334a;color:#e9e9e2;border-radius:9px;padding:10px 12px;font-size:15px">
-    <button id="eb" style="width:100%;margin-top:10px;background:#c9a75f;color:#1a1408;border:0;border-radius:10px;padding:12px;font-size:15px;font-weight:600">验证并查看</button>
-    <div id="eout" style="margin-top:12px"></div>
-  </div>
-  <div class="card">
-    <div class="name">GM 汇总</div>
-    <div class="dim" style="font-size:12px;margin:4px 0 8px">把群里的回执整段粘进来，自动统计</div>
-    <textarea id="gsum" placeholder="【事件回执】&#10;国：意大利&#10;选择：甲 · 雇佣&#10;……" style="width:100%;height:130px;background:#0e1626;color:#cfd8e3;border:1px solid #24334a;border-radius:9px;padding:8px;font-size:12px"></textarea>
-    <button id="gsumB" style="width:100%;margin-top:8px;background:#141d2c;border:1px solid #2a3a52;color:#c9a75f;border-radius:9px;padding:10px;font-size:14px">解析并汇总</button>
-    <div id="gsumOut" style="margin-top:10px"></div>
-  </div>
-</section>
-<section id="o" class="hide">
-  <div class="bar">
-    <input type="search" id="lq" placeholder="搜索国家 / 内容">
-    <select id="lk"><option value="">全部类型</option><option>行动</option><option>国库</option><option>事件</option><option>外交</option><option>科技</option></select>
-  </div>
-  <div id="ll"></div>
-</section>
-<section id="u" class="hide">
-  <div class="card">
-    <div class="name">编制 · 改编现有</div>
-    <div class="dim" style="font-size:12px;margin:4px 0 10px" id="ustat">需先登录，编制只对本国可见</div>
-    <div id="uarmies"></div>
-  </div>
-  <div class="card">
-    <div class="name">招募 · 新兵</div>
-    <div class="dim" style="font-size:12px;margin:4px 0 10px">选兵种加数量，自动算兵力、攻防与花费</div>
-    <div style="display:flex;gap:8px">
-      <select id="uc" style="flex:1"></select>
-      <input type="number" id="un" value="5" min="1" style="width:76px;background:#131c2c;border:1px solid #24334a;color:#e9e9e2;border-radius:9px;padding:9px">
-      <button id="ua" style="background:#c9a75f;color:#1a1408;border:0;border-radius:9px;padding:0 16px;font-weight:600">加</button>
-    </div>
-    <div id="uline" style="display:flex;gap:6px;margin:10px 0"></div>
-    <div id="ulist" style="margin-top:6px"></div>
-    <div id="utot" style="margin-top:10px"></div>
-  </div>
-  <div class="card">
-    <div class="name">回合行动</div>
-    <div class="dim" style="font-size:12px;margin:4px 0 10px">3 个行动点，写清内容与花费</div>
-    <div style="display:flex;gap:8px;margin-bottom:8px">
-      <input id="awho" placeholder="国名 / 人物名" style="flex:2;background:#131c2c;border:1px solid #24334a;color:#e9e9e2;border-radius:9px;padding:9px 11px;font-size:13px">
-      <input id="aturn" type="number" placeholder="回合" value="6" style="flex:1;background:#131c2c;border:1px solid #24334a;color:#e9e9e2;border-radius:9px;padding:9px 11px;font-size:13px">
-    </div>
-    <div id="aacts"></div>
-    <div id="atot" style="margin-top:10px"></div>
-  </div>
 
-  <div class="card calc">
-    <div class="name">攻城判定器（按 6.2 原文）</div>
-    <div class="dim" style="font-size:12px">破城力 = 器械 + Σ远程×攻×0.5 + Σ步兵×攻×0.5 + 4倍加成 + 投石兵</div>
-    <label>步兵数量</label><input type="number" id="ai" value="20">
-    <label>步兵平均攻击</label><input type="number" id="afi" value="4" step="0.5">
-    <label>远程数量</label><input type="number" id="ar" value="0">
-    <label>远程平均攻击</label><input type="number" id="afr" value="5" step="0.5">
-    <label>投石兵数量（破墙 +10）</label><input type="number" id="as" value="0">
-    <label>器械</label>
-    <select id="engsel"><option value="0">无器械</option><option value="15">攻城器械 15</option><option value="20">热那亚石弩 20</option><option value="25">加农炮 25</option><option value="40">长管射石炮 40</option><option value="40">皇家攻城炮 40</option></select>
-    <label>器械台数</label><input type="number" id="en" value="0">
-    <label>守军数量</label><input type="number" id="dn" value="10">
-    <label>守军平均防御</label><input type="number" id="df" value="4" step="0.5">
-    <label>城市等级</label>
-    <select id="lv"><option value="10">Lv.1 城防 10</option><option value="20">Lv.2 城防 20</option><option value="30">Lv.3 城防 30</option><option value="40">Lv.4 城防 40</option></select>
-    <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#8b9bb4">
-      <input type="checkbox" id="w" style="width:auto"> 有城墙（+20）</label>
-    <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#8b9bb4">
-      <input type="checkbox" id="hg" style="width:auto"> 攻方有火枪手（城墙加成减半）</label>
-    <div class="out" id="out"></div>
+  <div class="card">
+    <div class="name">人力与补给</div>
+    <table style="margin-top:6px">
+      <tr><th>项目</th><th>规则</th></tr>
+      <tr><td>人力上限</td><td>城数 × 4（最低 16）</td></tr>
+      <tr><td>每季恢复</td><td>城数 × 2（最低 8）</td></tr>
+      <tr><td>透支</td><td>下回合每兵招募费 +透支数（封顶 +10）</td></tr>
+      <tr><td>远征费</td><td>己方 0 / 盟友 0.25 / 敌境 0.5 / 围城 1.0</td></tr>
+      <tr><td>断补给</td><td>−5% 兵、士气−1；连续 3 回合强制后撤</td></tr>
+    </table>
   </div>
 
   <div class="card">
-    <div class="name">战斗推演 · 小回合</div>
-    <div class="dim" style="font-size:12px;margin:4px 0 10px">选双方指令，算这一小回合的伤害与伤亡</div>
-    <div style="display:flex;gap:10px">
-      <div style="flex:1">
-        <div style="font-size:12px;color:#e4c98a;margin-bottom:4px">攻方</div>
-        <input type="number" id="ba" value="20" placeholder="兵力" style="width:100%;background:#131c2c;border:1px solid #24334a;color:#e9e9e2;border-radius:8px;padding:8px;font-size:13px">
-        <input type="number" id="baf" value="4" step="0.5" placeholder="平均攻" style="width:100%;margin-top:6px;background:#131c2c;border:1px solid #24334a;color:#e9e9e2;border-radius:8px;padding:8px;font-size:13px">
-        <select id="bcmd" style="width:100%;margin-top:6px;background:#131c2c;border:1px solid #24334a;color:#e9e9e2;border-radius:8px;padding:8px;font-size:13px">
-          <option>突击</option><option>固守</option><option>齐射</option><option>冲锋</option><option>炮击</option><option>散兵线</option><option>楔形阵</option><option>佯攻</option><option>迂回</option></select>
-      </div>
-      <div style="flex:1">
-        <div style="font-size:12px;color:#9fb0c8;margin-bottom:4px">守方</div>
-        <input type="number" id="bd" value="15" placeholder="兵力" style="width:100%;background:#131c2c;border:1px solid #24334a;color:#e9e9e2;border-radius:8px;padding:8px;font-size:13px">
-        <input type="number" id="bdf" value="4" step="0.5" placeholder="平均防" style="width:100%;margin-top:6px;background:#131c2c;border:1px solid #24334a;color:#e9e9e2;border-radius:8px;padding:8px;font-size:13px">
-        <select id="bcmd2" style="width:100%;margin-top:6px;background:#131c2c;border:1px solid #24334a;color:#e9e9e2;border-radius:8px;padding:8px;font-size:13px">
-          <option>固守</option><option>突击</option><option>齐射</option><option>冲锋</option><option>炮击</option><option>散兵线</option><option>楔形阵</option><option>佯攻</option><option>迂回</option></select>
-      </div>
-    </div>
-    <div style="margin-top:10px;display:flex;gap:10px">
-      <div style="flex:1">
-        <div style="font-size:12px;color:#e4c98a;margin-bottom:4px">攻方战术卡（最多2）</div>
-        <div id="bcA" style="display:flex;flex-wrap:wrap;gap:4px"></div>
-      </div>
-      <div style="flex:1">
-        <div style="font-size:12px;color:#9fb0c8;margin-bottom:4px">守方战术卡（最多2）</div>
-        <div id="bcB" style="display:flex;flex-wrap:wrap;gap:4px"></div>
-      </div>
-    </div>
-    <div id="bout" style="margin-top:10px;font-size:13px;line-height:1.9;color:#cfd6e2"></div>
+    <div class="name">殖民与贸易</div>
+    <table style="margin-top:6px">
+      <tr><th>项目</th><th>规则</th></tr>
+      <tr><td>利益区</td><td>相邻州 + 首都州（免费）</td></tr>
+      <tr><td>宣示利益区</td><td>1 AP + 20 金；需舰船/科技门槛/名额/勘察 1 回合</td></tr>
+      <tr><td>据点上限</td><td>2 个（Lv.4 远洋殖民 +1）</td></tr>
+      <tr><td>贸易路线</td><td>双方各 +5/回合，每站 2 条</td></tr>
+      <tr><td>协定加成</td><td>通商 +20%，最惠 +10%（上限 +40%）</td></tr>
+      <tr><td>封锁</td><td>≥3 舰，海路 −100%、内贸 −20%</td></tr>
+    </table>
   </div>
-</section>
-
-
-<section id="f" class="hide">
-  <div class="bar"><select id="fsel" style="flex:1"></select></div>
-  <div id="fbody"></div>
-</section>
-<section id="k" class="hide">
-  <div class="chips" id="rchips"></div>
-  <div class="card" style="padding:8px">
-    <canvas id="rchart" width="900" height="560" style="width:100%;height:auto"></canvas>
-  </div>
-  <div class="card" style="padding:6px 8px">
-    <table id="rtb"><thead><tr><th>#</th><th>国家</th><th class="num">数值</th><th class="num">占比</th></tr></thead><tbody></tbody></table>
-  </div>
-</section>
-<section id="j" class="hide">
-  <div class="card">
-    <div class="name">个人日记</div>
-    <div class="dim" style="font-size:12px;margin:4px 0 8px">第一人称，只写这个人的视角；与国家编年史分开</div>
-    <div id="dwho" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"></div>
-    <div id="dlog"></div>
-  </div>
-  <div class="card">
-    <div class="name">个人日志</div>
-    <div class="dim" style="font-size:12px;margin:4px 0 8px">只记人物自己的行动、事件与家族变动</div>
-    <div id="plog"></div>
-  </div>
-</section>
-<section id="p" class="hide">
-  <div class="bar">
-    <input type="search" id="chq" placeholder="搜索人物 / 国家 / 官职">
-    <select id="chs"><option value="">全部国家</option></select>
-  </div>
-  <div id="chlist"></div>
-  <div class="card">
-    <div class="name">两条建国路</div>
-    <div class="dim" style="font-size:12px;margin:4px 0 8px">区别不在强弱，在于你要同时管几层</div>
-    <table style="font-size:12.5px"><thead><tr><th>项目</th><th>开局建国</th><th>个人出身再建国</th></tr></thead><tbody>
-      <tr><td>你扮演</td><td>国家</td><td>一个人，然后是君主</td></tr>
-      <tr><td>决策层数</td><td>1 层</td><td>2 层（国家 + 个人）</td></tr>
-      <tr><td>行动点</td><td>3 AP</td><td>3 AP + 个人 2 AP</td></tr>
-      <tr><td>人物八维</td><td>不启用</td><td>启用，直接影响国策</td></tr>
-      <tr><td>官职任命</td><td>不启用</td><td>要任命，还要防夺位</td></tr>
-      <tr><td>家族婚育</td><td>不启用</td><td>要娶妻生子，否则绝嗣</td></tr>
-      <tr><td>每季要想</td><td>3 件国事</td><td>3 国事 + 2 私事 + 朝局</td></tr>
-      <tr><td>死亡</td><td>换人接手</td><td>子嗣继承，绝嗣则家族消亡</td></tr>
-      <tr><td>节奏</td><td>稳</td><td>慢，但更有戏</td></tr>
-    </tbody></table>
-    <div class="dim" style="font-size:11.5px;margin-top:8px">可中途切换：开局建国者可随时开启人物层；个人出身者也可把角色交 GM 托管，只留国策。切换一次性。</div>
-    <div class="dim" style="font-size:11.5px;margin-top:6px;color:#e4c98a">开局建国的玩家没有国王角色——国家就是全部。个人玩法的玩家再选一次身份：<b>当君主</b>（统治该国）、<b>当臣属</b>（在他国做官）、或<b>做自由人</b>（无国籍）。</div>
-  </div>
-  <div class="card">
-    <div class="name">角色卡 · 生成</div>
-    <div class="dim" style="font-size:12px;margin:4px 0 10px">选国家、填姓名，掷八维（1D10），生成可复制的角色卡</div>
-    <div style="display:flex;gap:8px">
-      <select id="pcountry" style="flex:1"></select>
-      <input id="pname" placeholder="角色姓名" style="flex:1;background:#131c2c;border:1px solid #24334a;color:#e9e9e2;border-radius:9px;padding:9px 11px;font-size:14px">
-    </div>
-    <div style="display:flex;gap:8px;margin-top:8px">
-      <select id="porigin" style="flex:1">
-        <option>大贵族</option><option>破落骑士</option><option>行商之家</option><option>修院学者</option><option>平民</option>
-      </select>
-      <select id="poffice" style="flex:1">
-        <option value="">无官职</option><option>首相</option><option>元帅</option><option>财政大臣</option>
-        <option>海军大臣</option><option>大主教</option><option>地方总督</option>
-      </select>
-      <button id="proll" style="background:#c9a75f;color:#1a1408;border:0;border-radius:9px;padding:0 16px;font-weight:600">掷骰</button>
-    </div>
-    <div id="pout" style="margin-top:12px"></div>
-  </div>
-  <div class="card">
-    <div class="name">个人行动</div>
-    <div class="dim" style="font-size:12px;margin:4px 0 8px">每季 2 个个人行动点（不占国家的 3 AP）；1 AP 可拆成两个半行动</div>
-    <table style="font-size:12.5px"><thead><tr><th>行动</th><th>消耗</th><th>判定</th><th>效果</th></tr></thead><tbody>
-      <tr><td>领兵</td><td>1 AP</td><td>武艺 D20</td><td>战功 +1，胜则声望 +1；败则掷活命骰</td></tr>
-      <tr><td>练兵</td><td>1 AP</td><td>统率 D20</td><td>亲兵上限 +⌊统率÷2⌋，本季亲兵战力 +1</td></tr>
-      <tr><td>进言</td><td>1 AP</td><td>手腕 D20</td><td>手腕+⌊声望÷2⌋+官职−多疑，≥15 君主采纳（占国家 1 AP）</td></tr>
-      <tr><td>经商</td><td>1 AP</td><td>手腕 D20 + 政务</td><td>私产 +（政务×3 至 手腕×4）金币</td></tr>
-      <tr><td>结交</td><td>1 AP</td><td>魅力 D20</td><td>人脉 +1，可指定结交对象</td></tr>
-      <tr><td>修习</td><td>1 AP</td><td>无</td><td>任一数值 +1（每项上限 10）</td></tr>
-      <tr><td>治政</td><td>1 AP</td><td>政务 D20</td><td>封地所在城民心 +1，收入 +10% 本季</td></tr>
-      <tr><td>密谋</td><td>1 AP</td><td>谋略 D20（高难）</td><td>陷害政敌、夺权、通敌；失败身败名裂</td></tr>
-      <tr><td>著书</td><td>1 AP</td><td>学识 D20</td><td>声望 +⌊学识÷4⌋，成功后史书留名</td></tr>
-      <tr><td>求婚</td><td>1 AP</td><td>魅力 D20</td><td>魅力+家族声望+官职−要求；成功则联姻 8 季</td></tr>
-      <tr><td>巡游</td><td>1 AP</td><td>魅力 D20</td><td>声望 +1，本季该国某城民心 +1</td></tr>
-      <tr><td>布施</td><td>1 AP + 20 金</td><td>无</td><td>所在国全国民心 +1（每季限一次）</td></tr>
-      <tr><td>养病</td><td>1 AP</td><td>学识 D20</td><td>健康 +1（上限 10），失败无效果</td></tr>
-      <tr><td>刺探</td><td>1 AP</td><td>谋略 D20</td><td>获得某国兵力/国库大致数，可转卖</td></tr>
-      <tr><td>当值</td><td>1 AP</td><td>无</td><td>君主多疑 −1；本季进言 +2</td></tr>
-      <tr><td>决斗</td><td>1 AP</td><td>武艺 D20</td><td>解决私怨；胜则声望 +1，败则受伤</td></tr>
-      <tr><td>走私 / 劫掠</td><td>1 AP</td><td>手腕 或 武艺 D20</td><td>私产 +40~80 金；声望 −1，可能被通缉</td></tr>
-      <tr><td>招募人才</td><td>1 AP</td><td>声望 D20</td><td>获得一名随从（某项 +1 协助判定）</td></tr>
-    </tbody></table>
-    <div class="dim" style="font-size:11.5px;margin-top:8px">半行动：写信、打听消息、赴宴、送礼、探病——各消耗半 AP，用于铺垫关系或情报。</div>
-  </div>
-  <div class="card">
-    <div class="name">自制行动</div>
-    <div class="dim" style="font-size:12px;margin:4px 0 8px">规则表没收进去的事，可以自己写——GM 按主属性与难度判定</div>
-    <input id="cadesc" placeholder="要做什么？例如：假扮商队混进敌城放火" style="width:100%;background:#131c2c;border:1px solid #24334a;color:#e9e9e2;border-radius:9px;padding:10px 12px;font-size:14px">
-    <div style="display:flex;gap:8px;margin-top:8px">
-      <select id="castat" style="flex:1;background:#131c2c;border:1px solid #24334a;color:#e9e9e2;border-radius:9px;padding:9px;font-size:13px">
-        <option>武艺</option><option>统率</option><option>谋略</option><option>政务</option>
-        <option>手腕</option><option>学识</option><option>声望</option><option>魅力</option>
-      </select>
-      <select id="cadiff" style="flex:1;background:#131c2c;border:1px solid #24334a;color:#e9e9e2;border-radius:9px;padding:9px;font-size:13px">
-        <option value="10">容易 DC10</option><option value="13" selected>普通 DC13</option>
-        <option value="16">困难 DC16</option><option value="19">极难 DC19</option>
-      </select>
-      <input id="cacost" type="number" value="15" style="width:76px;background:#131c2c;border:1px solid #24334a;color:#e9e9e2;border-radius:9px;padding:9px;font-size:13px" title="预计花费（金）">
-    </div>
-    <button id="cabtn" style="width:100%;margin-top:8px;background:#c9a75f;color:#1a1408;border:0;border-radius:9px;padding:10px;font-weight:600">生成行动回执</button>
-    <div id="caout" style="margin-top:10px"></div>
-    <div class="dim" style="font-size:11.5px;margin-top:8px">
-      原则：① 要合乎这个世界的逻辑；② 不能一句话改写别国数据；③ 越离谱难度越高、代价越大；
-      ④ GM 有权驳回或改写；⑤ 失败一定有后果（掉声望、受伤、被通缉）。
-    </div>
-  </div>
-  <div class="card">
-    <div class="name">官职加成</div>
-    <div class="dim" style="font-size:12px;margin:4px 0 8px">同一个位子，数值不同效果差很多</div>
-    <table id="ptb"><thead><tr><th>职位</th><th>国家加成</th><th>个人加成</th></tr></thead><tbody></tbody></table>
-  </div>
-  <div class="card">
-    <div class="name">八维说明</div>
-    <table><thead><tr><th>数值</th><th>管什么</th></tr></thead><tbody>
-      <tr><td>武艺</td><td>单挑、冲锋、战场活命</td></tr>
-      <tr><td>统率</td><td>带兵上限、野战加成</td></tr>
-      <tr><td>谋略</td><td>密谋、攻城指挥、防暗算</td></tr>
-      <tr><td>政务</td><td>收入加成、封地收益、官职效能</td></tr>
-      <tr><td>手腕</td><td>进言、经商、脱罪</td></tr>
-      <tr><td>学识</td><td>科技折扣、延寿、条约</td></tr>
-      <tr><td>声望</td><td>举荐、联姻资格、募兵</td></tr>
-      <tr><td>魅力</td><td>求婚、宴会结交、招揽</td></tr>
-    </tbody></table>
-  </div>
-</section>
-<section id="v" class="hide">
-  <div id="vl"></div>
-</section>
-<section id="g" class="hide">
-  <div class="card">
-    <div class="name">本国驻军</div>
-    <div class="dim" style="font-size:12px;margin:4px 0 10px">选择你的国家，输入 GM 发给你的访问密码</div>
-    <select id="gc"></select>
-    <input type="password" id="gp" placeholder="访问密码" style="width:100%;margin-top:10px;background:#131c2c;border:1px solid #24334a;color:#e9e9e2;border-radius:9px;padding:10px 12px;font-size:15px">
-    <button id="gb" style="width:100%;margin-top:10px;background:#c9a75f;color:#1a1408;border:0;border-radius:10px;padding:12px;font-size:15px;font-weight:600">查看驻军</button>
-    <div id="gout" style="margin-top:12px"></div>
-  </div>
-  <div class="card">
-    <div class="name">GM 推演</div>
-    <div class="dim" style="font-size:12px;margin:4px 0 10px">输入推演密码，查看全部国家驻军</div>
-    <input type="password" id="gmp" placeholder="推演密码" style="width:100%;background:#131c2c;border:1px solid #24334a;color:#e9e9e2;border-radius:9px;padding:10px 12px;font-size:15px">
-    <button id="gmb" style="width:100%;margin-top:10px;background:#141d2c;border:1px solid #2a3a52;color:#e4c98a;border-radius:10px;padding:11px;font-size:15px">解锁全部</button>
-    <div id="gmout" style="margin-top:12px"></div>
-  </div>
-  <div class="card dim" style="font-size:12px">驻军数据经加密保存，密码错误无法解析。此加密用于防止误看，不构成安全防护。</div>
 </section>
 <section id="l" class="hide">
   <div class="bar"><input type="search" id="rq" placeholder="搜索规则：兵营 / 攻城 / 人力 / 附庸"></div>
